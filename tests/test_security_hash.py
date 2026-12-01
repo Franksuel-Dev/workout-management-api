@@ -35,3 +35,15 @@ def test_password_hash_False():
 
     assert verify_hash is False
 
+# Quarto test unitario de comparação entro dois hashs do mesmo password
+def test_different_hash():
+
+    password = "Deus_forte_e_fiel"
+
+    password_hash_one = hash_generator(password)
+    password_hash_two = hash_generator(password)
+
+    verify_hash_one = verify_password(password,password_hash_one)
+    verify_hash_two = verify_password(password,password_hash_two)
+
+    assert password_hash_one != password_hash_two, "hash diferentes"
