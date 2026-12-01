@@ -22,3 +22,16 @@ def test_password_hash_True():
 
     assert verify_hash
 
+# terceiro test unitario de verificação da variáriavel password_falsa do password_hash
+def test_password_hash_False():
+
+    password = "Deus_e_fiel"
+
+    password_false = "deus_e_fiel"
+
+    password_hash = hash_generator(password)
+
+    verify_hash = verify_password(password_false,password_hash)
+
+    assert verify_hash is False
+
