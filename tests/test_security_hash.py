@@ -11,3 +11,14 @@ def test_password_hash_generator():
     assert resultado != password, "test valido"
     assert resultado.startswith("$argon2")
 
+# Segundo test unitario de verificação do password_hash
+def test_password_hash_True():
+
+    password = "Deus_e_fiel"
+
+    password_hash = hash_generator(password)
+
+    verify_hash = verify_password(password, password_hash)
+
+    assert verify_hash
+
