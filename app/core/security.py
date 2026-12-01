@@ -2,17 +2,19 @@
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 
+ph = PasswordHasher()
+
 def hash_generator(password):
     
-    ph = PasswordHasher()
+    
 
     password_hash = ph.hash(password)
 
     return password_hash
 
-def verify_password(password:str, password_hash:str) -> bool:
+def verify_password(password_hash:str, password:str) -> bool:
 
-    ph = PasswordHasher()
+    
     try: 
         return ph.verify(
             password,
