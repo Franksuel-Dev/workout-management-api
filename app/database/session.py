@@ -8,7 +8,7 @@ engine = create_engine(settings.DATABASE_URL)
 
 # a fabrica de sessões, onde cada sessão e uma conversa com o banco de dados(consultas, inserções, commits)
 sessionlocal = sessionmaker(
-    bind=None,
+    bind=engine,
     autoflush=True,
     expire_on_commit=True,
     autocommit=False 
