@@ -1,0 +1,21 @@
+
+from app.core.security import hash_generator
+from app.models.user import User
+from app.schemas.user import UserCreate
+from sqlalchemy.orm import Session
+
+def create_user(db: Session, users_in: UserCreate):
+
+    password_hash = hash_generator(users_in.password)
+
+    db_user = User(
+        name = users_in.name,
+        email = users_in.email,
+        password_hash = password_hash
+    )
+
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+
+    return db_user
