@@ -3,6 +3,8 @@ from app.core.security import hash_generator
 from app.models.user import User
 from app.schemas.user import UserCreate
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
+from fastapi import status, HTTPException
 
 def create_user(db: Session, users_in: UserCreate):
 
