@@ -8,6 +8,8 @@ from fastapi import status, HTTPException
 
 def create_user(db: Session, users_in: UserCreate):
 
+    registration_user = db.query(User).filter(User.email==users_in.email).first()
+
     password_hash = hash_generator(users_in.password)
 
     db_user = User(
