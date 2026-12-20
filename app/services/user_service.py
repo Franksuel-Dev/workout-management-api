@@ -13,7 +13,7 @@ def create_user(db: Session, users_in: UserCreate):
     if registration_user:
         raise HTTPException(
             status_code= status.HTTP_409_CONFLICT,
-            detail= "E-mail já esta cadastrado."
+            detail= "E-mail já está cadastrado."
         )
 
     password_hash = hash_generator(users_in.password)
@@ -35,3 +35,6 @@ def create_user(db: Session, users_in: UserCreate):
             status_code= status.HTTP_409_CONFLICT,
             detail= "Erro de integridade: E-mail já cadastrado."
         )
+    except Exception:
+        db.rollback()
+        raise
